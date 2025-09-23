@@ -1,25 +1,20 @@
-import { useState } from 'react';
+import { useState, memo } from "react";
 
-function Dashboard({ children }) {
-  console.log('🔁 Dashboard re-rendered');
-  return (
-    <div>
-      {children}
-    </div>
-  );
-}
+const Dashboard = memo(function Dashboard({ children }) {
+  console.log("🔁 Dashboard re-rendered");
+  return <div>{children}</div>;
+});
 
-function Counter({ count, setCount }) {
-  console.log('🔁 Counter re-rendered');
-  return (
-    <button onClick={() => setCount(count + 1)}>Count: {count}</button>
-  );
-}
+const Counter = memo(function Counter() {
+  console.log("🔁 Counter re-rendered");
+  const [count, setCount] = useState(0);
+
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
+});
 
 function App() {
-  const [message, setMessage] = useState('');
-  const [count, setCount] = useState(0);
-  console.log('🔁 App re-rendered');
+  const [message, setMessage] = useState("");
+  console.log("🔁 App re-rendered");
   // 🔁 Changing message re-renders everything — even the Counter unnecessarily
   return (
     <div>
@@ -29,11 +24,10 @@ function App() {
         placeholder="Type a message"
       />
       <Dashboard>
-        <Counter count={count} setCount={setCount} />
+        <Counter />
       </Dashboard>
     </div>
   );
 }
 
-
-export default App
+export default App;
