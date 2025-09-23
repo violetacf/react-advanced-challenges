@@ -1,20 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 function CountdownBroken() {
   const [timeLeft, setTimeLeft] = useState(10);
 
+  //  Prevent useEffect infinite loop:
+  
   useEffect(() => {
-    setInterval(() => {
-      setTimeLeft(timeLeft - 1);
+    if (timeLeft === 0) return;
+
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
     }, 1000);
+
+    return () => clearInterval(timer);
   }, [timeLeft]);
 
   return <h1>Time Left: {timeLeft}</h1>;
 }
 
-
 function App() {
-  return <CountdownBroken />
+  return <CountdownBroken />;
 }
 
 export default App;
